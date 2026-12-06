@@ -72,7 +72,7 @@
     #playlistDrawer summary { color: #ffd54f; }
     #rawSubDrawer summary { color: #a5d6a7; }
     .drawer-grid { display: grid; gap: 10px; margin-top: 10px; }
-    .hint-text { color: #aaa; font-size: 12px; line-height: 1.45; }
+    .hint-text { color: #aaa; font-size: 12px; line-height: 1.4; }
     label.chk-label {
       display: inline-flex;
       align-items: center;
@@ -203,6 +203,17 @@
     .video-wrapper.pseudo-fs .mode-horizontal .sub-vi,
     .video-wrapper:fullscreen .mode-horizontal .sub-vi,
     .video-wrapper:-webkit-full-screen .mode-horizontal .sub-vi { font-size: 18px; }
+
+    /* Hiệu ứng cuộn xoay vòng cho phụ đề ngang: câu highlight luôn ở đầu khung, 2 ngôn ngữ thẳng hàng */
+    .subtitle-box.rolling { text-align: left; transition: opacity 0.18s ease; }
+    .subtitle-box.rolling.roll-hidden { opacity: 0; }
+    .subtitle-overlay.mode-horizontal .subtitle-box.rolling .speaker-badge { margin: 0 0 3px 0; }
+    .roll-view { overflow: hidden; position: relative; transition: height 0.3s ease; }
+    .roll-track { position: relative; transition: transform 0.34s cubic-bezier(0.22, 0.8, 0.3, 1); will-change: transform; }
+    .roll-track .k-seg { display: block; width: max-content; max-width: var(--roll-cap, 100%); margin-bottom: 2px; }
+    .roll-track .k-seg:not(.active) { opacity: 0.45; }
+    .subtitle-box.no-anim .roll-view,
+    .subtitle-box.no-anim .roll-track { transition: none !important; }
 
     /* Phụ đề dọc */
     .subtitle-overlay.mode-vertical {
@@ -389,14 +400,14 @@
       <button type="button" class="btn-orange" id="quickSyncBtn">🔄 Đồng bộ ngay</button>
     </div>
 
-    <div id="status">Đang đồng bộ danh sách video từ GitHub...</div>
+    <div id="status">Đang kiểm tra kho lưu trữ riêng trên iPad...</div>
 
     <!-- 1. CẤU HÌNH & ĐỒNG BỘ PLAYLIST CỐ ĐỊNH -->
     <details id="playlistDrawer">
-      <summary>🔗 Đồng bộ Danh sách phát YouTube (Tự động qua GitHub hoặc Trực tiếp)</summary>
+      <summary>🔗 Đồng bộ Danh sách phát YouTube (Hỗ trợ đầy đủ 700+ video)</summary>
       <div class="drawer-grid">
         <div class="row">
-          <input type="text" id="playlistUrlInput" placeholder="Dán link Playlist YouTube cố định (nếu muốn quét trực tiếp từ trình duyệt)">
+          <input type="text" id="playlistUrlInput" placeholder="Dán link Playlist YouTube cố định (vd: https://www.youtube.com/playlist?list=PL...)">
           <button type="button" class="btn-orange" id="saveSyncPlaylistBtn">🔄 Lưu & Đồng bộ Playlist</button>
         </div>
         <div class="row">
@@ -405,7 +416,7 @@
             Tự động đồng bộ tìm video mới mỗi khi mở trang
           </label>
         </div>
-        <div class="hint-text" id="playlistMetaInfo">Đang kiểm tra nguồn dữ liệu GitHub...</div>
+        <div class="hint-text" id="playlistMetaInfo">Chưa liên kết Playlist nào.</div>
       </div>
     </details>
 
@@ -423,21 +434,20 @@
 
     <!-- 3. SAO LƯU JSON KÈM PHỤ ĐỀ & RESET TIẾN ĐỘ XEM -->
     <details id="backupDrawer">
-      <summary>💾 Kho sao lưu Phụ đề, Nạp JSON thủ công & Reset tiến độ xem</summary>
+      <summary>💾 Kho sao lưu Phụ đề & Reset tiến độ xem (Không mất phụ đề đã tạo)</summary>
       <div class="drawer-grid">
         <div class="hint-text">
-          • Khi chạy trên GitHub Pages, web tự động kéo file <b>playlist_data.json</b> mới nhất mà không cần nạp tay.<br>
-          • Bạn vẫn có thể xuất file JSON sao lưu (kèm toàn bộ phụ đề song ngữ đã tạo trên iPad) để cất giữ an toàn.<br>
-          • Bấm <b>↺ Xem lại từ đầu</b> để đưa toàn bộ video quay lại vòng Random mà vẫn giữ nguyên mọi phụ đề song ngữ đã tạo.
-        </div>
-        <div class="row">
-          <label>📥 <b>Nạp JSON thủ công (<code>playlist_data.json</code> hoặc file sao lưu)</b>:
-            <input type="file" id="importBackupInput" accept=".json,application/json">
-          </label>
+          • Video bấm <b>✓ Xác nhận đã xem</b> chỉ ẩn khỏi mục Random chứ <b>không bị xóa phụ đề</b>.<br>
+          • Bấm <b>↺ Xem lại từ đầu</b> để đưa toàn bộ video quay lại vòng Random mà vẫn giữ nguyên mọi phụ đề song ngữ đã làm.
         </div>
         <div class="row">
           <button type="button" class="btn-purple" id="resetWatchedBtn">↺ Xem lại từ đầu (Reset đã xem - Giữ phụ đề)</button>
           <button type="button" class="btn-blue" id="exportBackupBtn">📤 Xuất JSON sao lưu (Kèm phụ đề)</button>
+        </div>
+        <div class="row">
+          <label>📥 <b>Khôi phục từ file JSON sao lưu</b>:
+            <input type="file" id="importBackupInput" accept=".json,application/json">
+          </label>
           <button type="button" class="btn-red" id="wipeNewDbBtn">🗑️ Xóa sạch kho này</button>
         </div>
       </div>
@@ -491,10 +501,15 @@
 Dưới đây là thông tin video (link, tiêu đề) và mảng JSON rút gọn chứa chỉ số dòng ("i") cùng lời thoại tiếng Pháp ("fr").
 
 NHIỆM VỤ CỦA BẠN:
-1. Gộp câu theo từng lượt nói / suy nghĩ của nhân vật:
-  - Gộp các mảnh liên tiếp thuộc cùng một nhân vật thành một đoạn hoàn chỉnh.
+1. Gộp / tách câu theo nhịp nói của nhân vật (ưu tiên NGẮN GỌN, dễ đọc trên màn hình):
+  - Chỉ gộp các mảnh liên tiếp khi chúng cùng một nhân vật VÀ cùng thuộc một câu / một ý chưa nói xong. Hết ý là ngắt, không gộp thêm cho dài.
   - Nếu một dòng bị dính lời của 2 nhân vật khác nhau (hoặc dính lời thoại và lời dẫn chuyện), hãy tách thành 2 phần tử riêng biệt và dùng chung chỉ số "from_i" / "to_i" tại điểm giao nhau.
-  - Nếu một nhân vật nói hoặc độc thoại quá dài (trên 3 câu), hãy ngắt thành các đoạn ngắn tự nhiên (1-3 câu/đoạn) để dễ đọc trên màn hình.
+  - Độ dài mỗi phần tử tùy theo cách nhân vật đang nói:
+    • Câu thoại ngắn, hỏi đáp qua lại, cảm thán, phản ứng nhanh: giữ nguyên thành 1 phần tử ngắn (1 câu, có thể chỉ vài từ), tuyệt đối không gộp với lượt nói khác.
+    • Lời nói bình thường: mỗi phần tử 1-2 câu, khoảng 25 từ tiếng Pháp trở xuống.
+    • Độc thoại / suy nghĩ nội tâm / lời dẫn chuyện dài: bắt buộc chia nhỏ theo từng ý hoặc từng câu, mỗi phần tử tối đa 2 câu và khoảng 30 từ tiếng Pháp; không bao giờ để một phần tử chứa 3 câu trở lên.
+  - Mỗi câu kết thúc bằng một dấu chấm / chấm hỏi / chấm than rõ ràng; không nối nhiều câu bằng dấu phẩy chỉ để gộp cho dài.
+  - Cùng một nhân vật nói liên tiếp nhiều phần tử thì vẫn ghi lại "speaker" cho từng phần tử.
 2. Xác định người nói ("speaker"):
   - Ghi rõ tên nhân vật đang nói hoặc "(Suy nghĩ)" cho lời dẫn chuyện nội tâm (nếu không rõ tên có thể để trống "").
 3. Đánh bóng tiếng Pháp ("fr") & Dịch tiếng Việt ("vi"):
@@ -832,14 +847,14 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
     function updatePlaylistMetaUI() {
       const total = Object.keys(videoMap).length;
       const subCount = Object.values(videoMap).filter(v => Array.isArray(v.transcript) && v.transcript.length > 0).length;
-      if (!dbState.playlist_id && total === 0) {
-        playlistMetaInfo.textContent = 'Chưa có dữ liệu. Hãy chạy GitHub Actions để tạo playlist_data.json hoặc dán link Playlist.';
+      if (!dbState.playlist_id) {
+        playlistMetaInfo.textContent = 'Chưa liên kết Playlist nào. Hãy dán link Playlist YouTube cố định ở trên.';
         return;
       }
       const syncTimeText = dbState.last_synced_at
         ? new Date(dbState.last_synced_at).toLocaleString('vi-VN')
         : 'Chưa đồng bộ';
-      playlistMetaInfo.textContent = `Playlist ID: ${dbState.playlist_id || 'Từ GitHub JSON'} | Đồng bộ cuối: ${syncTimeText} | Tổng video: ${total} (Đã lưu phụ đề: ${subCount})`;
+      playlistMetaInfo.textContent = `Playlist ID: ${dbState.playlist_id} | Lần đồng bộ cuối: ${syncTimeText} | Tổng video: ${total} (Đã lưu phụ đề: ${subCount})`;
     }
 
     // --- GHIM VIDEO ĐANG XEM ---
@@ -914,7 +929,7 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
       }
     });
 
-    // --- TÁCH PLAYLIST ID & GỘP THÔNG MINH TỪ GITHUB JSON ---
+    // --- TÁCH PLAYLIST ID & ĐỒNG BỘ TOÀN BỘ 700+ VIDEO ---
     function extractPlaylistId(input) {
       const val = (input || '').trim();
       if (!val) return '';
@@ -922,82 +937,6 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
       if (m) return m[1];
       if (/^(PL|UU|FL|OLAK5uy_|RD)[a-zA-Z0-9_-]{10,}$/.test(val)) return val;
       return '';
-    }
-
-    async function mergePythonPlaylistJson(parsed) {
-      if (!parsed || typeof parsed !== 'object' || !parsed.videos || Array.isArray(parsed.videos) || typeof parsed.videos !== 'object') {
-        return null;
-      }
-
-      const plList = parsed.meta?.playlists;
-      if (Array.isArray(plList) && plList.length > 0) {
-        const plId = extractPlaylistId(plList[0]);
-        if (plId && !dbState.playlist_id) {
-          dbState.playlist_id = plId;
-          dbState.playlist_url = plList[0];
-          playlistUrlInput.value = dbState.playlist_url;
-        }
-      }
-
-      let addedCount = 0;
-      let updatedTitleCount = 0;
-      let firstNewId = '';
-      const nowIso = new Date().toISOString();
-
-      Object.values(parsed.videos).forEach(v => {
-        if (!v || !v.id) return;
-        const vid = String(v.id).trim();
-        const cleanTitle = (v.title || '').trim();
-
-        if (!videoMap[vid]) {
-          videoMap[vid] = {
-            id: vid,
-            url: v.youtube_url || `https://www.youtube.com/watch?v=${vid}`,
-            title: cleanTitle || `Video [${vid}]`,
-            added_at: v.added_at || nowIso,
-            raw_transcript: [],
-            transcript: []
-          };
-          if (v.status === 'watched') watchedSet.add(vid);
-          addedCount++;
-          if (!firstNewId) firstNewId = vid;
-        } else if (cleanTitle && (!videoMap[vid].title || videoMap[vid].title === `Video [${vid}]`)) {
-          videoMap[vid].title = cleanTitle;
-          updatedTitleCount++;
-        }
-      });
-
-      dbState.last_synced_at = nowIso;
-      await saveToIDB();
-      updatePlaylistMetaUI();
-
-      return { addedCount, updatedTitleCount, firstNewId };
-    }
-
-    async function syncFromGitHubJson(silent = false) {
-      if (window.location.protocol === 'file:') return false;
-      try {
-        const res = await fetch(`./playlist_data.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) return false;
-        const parsed = await res.json();
-        const stats = await mergePythonPlaylistJson(parsed);
-        if (!stats) return false;
-
-        const pinnedId = getPinnedVideoId();
-        const availableIds = getAvailableIds();
-        const shouldReload = !currentVideoId;
-        const targetId = currentVideoId || (pinnedId && availableIds.includes(pinnedId) ? pinnedId : stats.firstNewId);
-        const resumeSec = (!currentVideoId && targetId === pinnedId) ? getPinnedVideoTime() : 0;
-
-        refreshDropdown(targetId, shouldReload, resumeSec);
-
-        const subSavedCount = Object.values(videoMap).filter(v => Array.isArray(v.transcript) && v.transcript.length > 0).length;
-        statusEl.textContent =
-          `✓ Đồng bộ từ GitHub: +${stats.addedCount} video mới${stats.updatedTitleCount ? ` (cập nhật ${stats.updatedTitleCount} tiêu đề)` : ''} | Tổng kho: ${Object.keys(videoMap).length} | Còn chưa xem: ${availableIds.length} | Đã lưu phụ đề: ${subSavedCount}.`;
-        return true;
-      } catch {
-        return false;
-      }
     }
 
     function ensureYouTubeApiLoaded() {
@@ -1020,6 +959,7 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
       return ytApiReadyPromise;
     }
 
+    // Nguồn 1: Lấy 15 video mới nhất + Tiêu đề chính xác qua RSS chính thức của YouTube
     async function fetchPlaylistRssItems(playlistId) {
       const feedUrl = `https://www.youtube.com/feeds/videos.xml?playlist_id=${encodeURIComponent(playlistId)}`;
       const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`;
@@ -1047,6 +987,7 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
       }
     }
 
+    // Nguồn 2: Cuộn cửa sổ trượt 200 video/đợt qua YouTube IFrame API để lấy đủ 700 - 5000+ video
     async function fetchPlaylistIdsViaIframe(playlistId, onProgress) {
       await ensureYouTubeApiLoaded();
 
@@ -1092,7 +1033,9 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
         };
 
         const runCrawlLoop = async (playerInstance) => {
-          try { playerInstance.mute(); } catch {}
+          try {
+            playerInstance.mute();
+          } catch {}
 
           let prevSig = '';
           let batch = await waitForBatchChange(playerInstance, '', 5000);
@@ -1130,6 +1073,7 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
 
             batch = await waitForBatchChange(playerInstance, prevSig, 3500);
 
+            // Dự phòng nếu cuePlaylist chưa dịch cửa sổ 200 video
             const currentSig = batch.length ? `${batch.length}:${batch[0]}:${batch[batch.length - 1]}` : '';
             if (currentSig === prevSig) {
               try {
@@ -1178,12 +1122,12 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
     async function syncFixedPlaylist(silent = false) {
       const playlistId = dbState.playlist_id;
       if (!playlistId) {
-        if (!silent) alert('Chưa có playlist_data.json trên GitHub và cũng chưa dán link Playlist YouTube!');
+        if (!silent) alert('Hãy dán link Playlist YouTube cố định và bấm "Lưu & Đồng bộ Playlist" trước!');
         return;
       }
       if (isSyncingNow) return;
       isSyncingNow = true;
-      statusEl.textContent = `🔄 Đang đồng bộ trực tiếp Playlist [${playlistId}]...`;
+      statusEl.textContent = `🔄 Đang đồng bộ với Playlist [${playlistId}]...`;
 
       try {
         const [rssItems, iframeIds] = await Promise.all([
@@ -1208,7 +1152,7 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
         });
 
         if (!mergedIds.length) {
-          statusEl.textContent = `⚠️ Không lấy được danh sách video từ Playlist [${playlistId}].`;
+          statusEl.textContent = `⚠️ Không lấy được danh sách video từ Playlist [${playlistId}]. Hãy kiểm tra chế độ Công khai / Không công khai của Playlist.`;
           return;
         }
 
@@ -1247,7 +1191,7 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
 
         const subSavedCount = Object.values(videoMap).filter(v => Array.isArray(v.transcript) && v.transcript.length > 0).length;
         statusEl.textContent =
-          `✓ Đồng bộ xong: +${newCount} video mới | Tổng kho: ${Object.keys(videoMap).length} | Còn chưa xem: ${availableIds.length} | Đã lưu phụ đề: ${subSavedCount}.`;
+          `✓ Đồng bộ xong: +${newCount} video mới | Tổng danh sách: ${mergedIds.length} | Còn chưa xem: ${availableIds.length} | Đã lưu phụ đề: ${subSavedCount}.`;
       } finally {
         isSyncingNow = false;
       }
@@ -1269,12 +1213,7 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
       await syncFixedPlaylist(false);
     });
 
-    document.getElementById('quickSyncBtn').addEventListener('click', async () => {
-      const ok = await syncFromGitHubJson(false);
-      if (!ok) {
-        await syncFixedPlaylist(false);
-      }
-    });
+    document.getElementById('quickSyncBtn').addEventListener('click', () => syncFixedPlaylist(false));
 
     autoSyncChk.addEventListener('change', async () => {
       dbState.auto_sync = autoSyncChk.checked;
@@ -1884,7 +1823,7 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
       statusEl.textContent = `↺ Đã reset tiến độ xem: Toàn bộ ${total} video đã quay lại mục Random (Bảo toàn ${subSavedCount} bộ phụ đề đã lưu).`;
     });
 
-    // --- XUẤT & NHẬP JSON THỦ CÔNG ---
+    // --- XUẤT & NHẬP JSON SAO LƯU KÈM TOÀN BỘ PHỤ ĐỀ ---
     document.getElementById('exportBackupBtn').addEventListener('click', async () => {
       await saveToIDB();
       const blob = new Blob([JSON.stringify(dbState, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -1906,43 +1845,19 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
       reader.onload = async ev => {
         try {
           const parsed = JSON.parse(ev.target.result);
-
-          const stats = await mergePythonPlaylistJson(parsed);
-          if (stats) {
-            document.getElementById('backupDrawer').open = false;
-            const pinnedId = getPinnedVideoId();
-            const availableIds = getAvailableIds();
-            const shouldReload = !currentVideoId;
-            const targetId = currentVideoId || (pinnedId && availableIds.includes(pinnedId) ? pinnedId : stats.firstNewId);
-            const resumeSec = (!currentVideoId && targetId === pinnedId) ? getPinnedVideoTime() : 0;
-
-            refreshDropdown(targetId, shouldReload, resumeSec);
-
-            const subSavedCount = Object.values(videoMap).filter(v => Array.isArray(v.transcript) && v.transcript.length > 0).length;
-            statusEl.textContent =
-              `✓ Đã tích hợp JSON: +${stats.addedCount} video mới | Tổng kho: ${Object.keys(videoMap).length} | Còn chưa xem: ${availableIds.length} | Bảo toàn: ${subSavedCount} bộ phụ đề.`;
-            e.target.value = '';
-            return;
+          if (parsed.schema !== 'yt_playlist_sync_v1' && !Array.isArray(parsed.videos)) {
+            throw new Error('File JSON không đúng định dạng sao lưu của hệ thống Playlist này.');
           }
-
-          if (parsed && (parsed.schema === 'yt_playlist_sync_v1' || Array.isArray(parsed.videos))) {
-            hydrateState(parsed);
-            await saveToIDB();
-            document.getElementById('backupDrawer').open = false;
-            const pinnedId = getPinnedVideoId();
-            const availableIds = getAvailableIds();
-            const resumeSec = (pinnedId && availableIds.includes(pinnedId)) ? getPinnedVideoTime() : 0;
-            refreshDropdown(pinnedId, true, resumeSec);
-            const subSavedCount = dbState.videos.filter(v => Array.isArray(v.transcript) && v.transcript.length > 0).length;
-            statusEl.textContent = `✓ Đã khôi phục ${dbState.videos.length} video từ file sao lưu (Còn chưa xem: ${availableIds.length} | Đã lưu phụ đề: ${subSavedCount}).`;
-            e.target.value = '';
-            return;
-          }
-
-          throw new Error('File JSON không đúng định dạng playlist_data.json hoặc file sao lưu của web.');
+          hydrateState(parsed);
+          await saveToIDB();
+          document.getElementById('backupDrawer').open = false;
+          const pinnedId = getPinnedVideoId();
+          const availableIds = getAvailableIds();
+          const resumeSec = (pinnedId && availableIds.includes(pinnedId)) ? getPinnedVideoTime() : 0;
+          refreshDropdown(pinnedId, true, resumeSec);
+          statusEl.textContent = `✓ Đã khôi phục ${dbState.videos.length} video từ file sao lưu (Còn chưa xem: ${availableIds.length}).`;
         } catch (err) {
-          alert('Lỗi đọc file JSON: ' + err.message);
-          e.target.value = '';
+          alert('Lỗi đọc file sao lưu: ' + err.message);
         }
       };
       reader.readAsText(file, 'UTF-8');
@@ -1967,7 +1882,7 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
         opt.value = '';
         opt.textContent = Object.keys(videoMap).length > 0
           ? '-- Đã xem hết toàn bộ video! (Mở 💾 Kho sao lưu để Reset xem lại) --'
-          : '-- Chưa có video (Hãy chạy GitHub Actions hoặc dán link Playlist ở mục 🔗) --';
+          : '-- Chưa có video (Hãy dán link Playlist ở mục 🔗 bên dưới) --';
         videoSelect.appendChild(opt);
         currentVideoId = '';
         currentTranscript = [];
@@ -2314,6 +2229,95 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
       document.querySelectorAll(`.k-seg[data-l-idx="${blockIdx}"][data-k="${subIdx}"]`).forEach(el => el.classList.add('active'));
     }
 
+    // --- PHỤ ĐỀ NGANG: HIỆU ỨNG CUỘN (XOAY VÒNG) THEO TỪNG CÂU KARAOKE ---
+    // Mỗi câu là một dòng khối, căn trái. Câu đang highlight luôn được cuộn lên ĐẦU khung,
+    // tiếng Pháp và tiếng Việt cùng thẳng hàng (cùng lề trái). Câu đã qua cuộn lên và biến mất.
+    const ROLL_SHOW_NEXT = 0;   // số câu kế tiếp (mờ) hiện thêm bên dưới câu đang highlight. 0 = chỉ hiện câu đang highlight
+    let rollRenderKey = '';
+    let rollActiveK = -1;
+    let rollHidden = false;
+
+    function getRollCap() {
+      return Math.max(120, Math.floor(videoWrapper.clientWidth * 0.94 - 34));
+    }
+
+    function findRollStartK(item, currentTime) {
+      const subs = Array.isArray(item.subs) ? item.subs : [];
+      if (!subs.length) return 0;
+      const hit = subs.findIndex(s => currentTime >= s.start && currentTime <= s.end);
+      if (hit !== -1) return hit;
+      let k = 0;
+      for (let i = 0; i < subs.length; i++) {
+        if (subs[i].start <= currentTime) k = i;
+      }
+      return k;
+    }
+
+    function applyRoll(k) {
+      const box = document.getElementById('subtitleBox');
+      if (!box) return;
+      rollActiveK = k;
+      box.querySelectorAll('.roll-view').forEach(view => {
+        const track = view.firstElementChild;
+        const seg = track && track.querySelector(`.k-seg[data-k="${k}"]`);
+        if (!seg) {
+          view.style.height = '0px';
+          return;
+        }
+        let bottom = seg.offsetTop + seg.offsetHeight;
+        for (let j = 1; j <= ROLL_SHOW_NEXT; j++) {
+          const nx = track.querySelector(`.k-seg[data-k="${k + j}"]`);
+          if (nx) bottom = nx.offsetTop + nx.offsetHeight;
+        }
+        track.style.transform = `translateY(${-seg.offsetTop}px)`;
+        view.style.height = `${bottom - seg.offsetTop}px`;
+      });
+    }
+
+    function setRollHidden(hidden) {
+      if (hidden === rollHidden) return;
+      rollHidden = hidden;
+      document.getElementById('subtitleBox')?.classList.toggle('roll-hidden', hidden);
+    }
+
+    function renderRollSubtitle(idx, currentTime, force = false) {
+      const box = document.getElementById('subtitleBox');
+      if (!box || idx === -1) return false;
+
+      const item = currentTranscript[idx];
+      const cap = getRollCap();
+      const key = `${idx}:${cap}:${showFr}:${showVi}`;
+      if (!force && key === rollRenderKey) return false;
+      rollRenderKey = key;
+
+      const fr = item.fr || item.text || '';
+      const vi = item.vi || '';
+      let html = '';
+      if (item.speaker) html += `<div class="speaker-badge">${escapeHtml(item.speaker)}</div>`;
+      if (showFr && fr) html += `<div class="sub-fr roll-view"><div class="roll-track">${renderKaraokeFrHtml(item)}</div></div>`;
+      if (showVi && vi) html += `<div class="sub-vi roll-view"><div class="roll-track">${renderKaraokeViHtml(item)}</div></div>`;
+
+      box.className = 'subtitle-box rolling no-anim' + (rollHidden ? ' roll-hidden' : '');
+      box.style.setProperty('--roll-cap', cap + 'px');
+      box.innerHTML = html;
+
+      // Cố định bề rộng khung theo câu dài nhất của lượt thoại để lề trái không bị nhảy
+      let maxW = 0;
+      box.querySelectorAll('.roll-track .k-seg').forEach(seg => {
+        maxW = Math.max(maxW, seg.offsetWidth);
+      });
+      box.querySelectorAll('.roll-view').forEach(view => {
+        view.style.width = (Math.ceil(maxW) + 1) + 'px';
+      });
+
+      applyRoll(findRollStartK(item, currentTime));
+      void box.offsetWidth;
+      box.classList.remove('no-anim');
+
+      if (customSubPos[getCurrentPosKey()]) clampOverlayInBounds();
+      return true;
+    }
+
     function syncSubtitle(forceRender = false) {
       if (!currentVideoId || !ytPlayer?.getCurrentTime) return;
       const currentTime = ytPlayer.getCurrentTime();
@@ -2341,16 +2345,9 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
           const box = document.getElementById('subtitleBox');
           if (box) {
             if (idx !== -1) {
-              const item = currentTranscript[idx];
-              const fr = item.fr || item.text || '';
-              const vi = item.vi || '';
-              let html = '';
-              if (item.speaker) html += `<div class="speaker-badge">${escapeHtml(item.speaker)}</div>`;
-              if (showFr && fr) html += `<div class="sub-fr">${renderKaraokeFrHtml(item)}</div>`;
-              if (showVi && vi) html += `<div class="sub-vi">${renderKaraokeViHtml(item)}</div>`;
-              box.innerHTML = html;
-              if (customSubPos[getCurrentPosKey()]) clampOverlayInBounds();
+              renderRollSubtitle(idx, currentTime, true);
             } else {
+              rollRenderKey = '';
               box.innerHTML = '';
             }
           }
@@ -2379,7 +2376,15 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
         subIdx = subs.findIndex(s => currentTime >= s.start && currentTime <= s.end);
       }
 
-      if (turnChanged || subIdx !== activeSubIndex) {
+      // Phụ đề ngang: cuộn câu đang highlight lên đầu khung (tiếng Pháp + tiếng Việt cùng lúc)
+      let rollRerendered = false;
+      if (subLayout === 'horizontal' && idx !== -1) {
+        if (!turnChanged) rollRerendered = renderRollSubtitle(idx, currentTime);
+        if (subIdx !== -1 && subIdx !== rollActiveK) applyRoll(subIdx);
+        setRollHidden(subIdx === -1);
+      }
+
+      if (turnChanged || rollRerendered || subIdx !== activeSubIndex) {
         activeSubIndex = subIdx;
         updateKaraokeHighlight(idx, subIdx);
       }
@@ -2400,14 +2405,13 @@ DỮ LIỆU VIDEO VÀ PHỤ ĐỀ THÔ CẦN XỬ LÝ:`;
         const subSavedCount = dbState.videos.filter(v => Array.isArray(v.transcript) && v.transcript.length > 0).length;
         statusEl.textContent = `✓ Đã mở kho Playlist: Còn ${availableIds.length} video chưa xem (Đã xem: ${watchedSet.size} / Tổng: ${dbState.videos.length} | Đã lưu phụ đề: ${subSavedCount}).`;
       } else {
+        document.getElementById('playlistDrawer').open = true;
         refreshDropdown('', false, 0);
+        statusEl.textContent = 'Kho Playlist đang trống. Hãy dán link Playlist YouTube cố định vào mục 🔗 ở trên để bắt đầu đồng bộ.';
       }
 
-      const syncedFromGitHub = await syncFromGitHubJson(true);
-      if (!syncedFromGitHub && dbState.playlist_id && dbState.auto_sync) {
+      if (dbState.playlist_id && dbState.auto_sync) {
         syncFixedPlaylist(true);
-      } else if (!syncedFromGitHub && dbState.videos.length === 0) {
-        statusEl.textContent = 'Chưa thấy file playlist_data.json trên GitHub. Hãy vào tab Actions trên GitHub để chạy workflow lần đầu.';
       }
     });
 

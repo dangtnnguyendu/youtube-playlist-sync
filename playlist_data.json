@@ -1,10 +1,10 @@
 {
   "meta": {
-    "updated_at": "2026-12-17 23:12:04",
+    "updated_at": "2026-12-18 23:13:03",
     "playlists": [
       "https://www.youtube.com/playlist?list=PLQ15ksaaFSa0G0WbMKQj3a78s84yzBgpp"
     ],
-    "total_videos": 789
+    "total_videos": 790
   },
   "scanned_ids": [
     "NasaS8mujVs",
@@ -795,7 +795,8 @@
     "_ZNcO69_f3E",
     "fQYgt3nr2Sw",
     "bfsa-MvnzTw",
-    "3ZNkUVHIUEY"
+    "3ZNkUVHIUEY",
+    "d7EatyYsnFg"
   ],
   "videos": {
     "NasaS8mujVs": {
@@ -10263,6 +10264,18 @@
       "youtube_url": "https://www.youtube.com/watch?v=3ZNkUVHIUEY",
       "status": "unwatched",
       "added_at": "2026-12-08 06:35:05",
+      "subtitles": [],
+      "has_vi": false
+    },
+    "d7EatyYsnFg": {
+      "id": "d7EatyYsnFg",
+      "index": 790,
+      "title": "Video d7EatyYsnFg",
+      "channel": "",
+      "duration": 0,
+      "youtube_url": "https://www.youtube.com/watch?v=d7EatyYsnFg",
+      "status": "unwatched",
+      "added_at": "2026-12-18 23:13:03",
       "subtitles": [],
       "has_vi": false
     }

@@ -1,10 +1,10 @@
 {
   "meta": {
-    "updated_at": "2026-12-20 22:54:57",
+    "updated_at": "2026-12-22 01:55:07",
     "playlists": [
       "https://www.youtube.com/playlist?list=PLQ15ksaaFSa0G0WbMKQj3a78s84yzBgpp"
     ],
-    "total_videos": 790
+    "total_videos": 801
   },
   "scanned_ids": [
     "NasaS8mujVs",
@@ -796,7 +796,18 @@
     "fQYgt3nr2Sw",
     "bfsa-MvnzTw",
     "3ZNkUVHIUEY",
-    "d7EatyYsnFg"
+    "d7EatyYsnFg",
+    "5YmM7LPvbr8",
+    "bIYXdG3Vyhs",
+    "6MxWk7pusYE",
+    "pVceQaU3SXc",
+    "eS5N-N-qN80",
+    "qM6NyPTFy_Q",
+    "Zf_-4NtjoHM",
+    "W29RsAL9eCo",
+    "fEbM04rFFkM",
+    "bvHxFuXCOpU",
+    "WUA3yvdv1hk"
   ],
   "videos": {
     "NasaS8mujVs": {
@@ -10276,6 +10287,138 @@
       "youtube_url": "https://www.youtube.com/watch?v=d7EatyYsnFg",
       "status": "unwatched",
       "added_at": "2026-12-18 23:13:03",
+      "subtitles": [],
+      "has_vi": false
+    },
+    "5YmM7LPvbr8": {
+      "id": "5YmM7LPvbr8",
+      "index": 791,
+      "title": "Video 5YmM7LPvbr8",
+      "channel": "",
+      "duration": 0,
+      "youtube_url": "https://www.youtube.com/watch?v=5YmM7LPvbr8",
+      "status": "unwatched",
+      "added_at": "2026-12-22 01:55:07",
+      "subtitles": [],
+      "has_vi": false
+    },
+    "bIYXdG3Vyhs": {
+      "id": "bIYXdG3Vyhs",
+      "index": 792,
+      "title": "Video bIYXdG3Vyhs",
+      "channel": "",
+      "duration": 0,
+      "youtube_url": "https://www.youtube.com/watch?v=bIYXdG3Vyhs",
+      "status": "unwatched",
+      "added_at": "2026-12-22 01:55:07",
+      "subtitles": [],
+      "has_vi": false
+    },
+    "6MxWk7pusYE": {
+      "id": "6MxWk7pusYE",
+      "index": 793,
+      "title": "Video 6MxWk7pusYE",
+      "channel": "",
+      "duration": 0,
+      "youtube_url": "https://www.youtube.com/watch?v=6MxWk7pusYE",
+      "status": "unwatched",
+      "added_at": "2026-12-22 01:55:07",
+      "subtitles": [],
+      "has_vi": false
+    },
+    "pVceQaU3SXc": {
+      "id": "pVceQaU3SXc",
+      "index": 794,
+      "title": "Video pVceQaU3SXc",
+      "channel": "",
+      "duration": 0,
+      "youtube_url": "https://www.youtube.com/watch?v=pVceQaU3SXc",
+      "status": "unwatched",
+      "added_at": "2026-12-22 01:55:07",
+      "subtitles": [],
+      "has_vi": false
+    },
+    "eS5N-N-qN80": {
+      "id": "eS5N-N-qN80",
+      "index": 795,
+      "title": "Video eS5N-N-qN80",
+      "channel": "",
+      "duration": 0,
+      "youtube_url": "https://www.youtube.com/watch?v=eS5N-N-qN80",
+      "status": "unwatched",
+      "added_at": "2026-12-22 01:55:07",
+      "subtitles": [],
+      "has_vi": false
+    },
+    "qM6NyPTFy_Q": {
+      "id": "qM6NyPTFy_Q",
+      "index": 796,
+      "title": "Video qM6NyPTFy_Q",
+      "channel": "",
+      "duration": 0,
+      "youtube_url": "https://www.youtube.com/watch?v=qM6NyPTFy_Q",
+      "status": "unwatched",
+      "added_at": "2026-12-22 01:55:07",
+      "subtitles": [],
+      "has_vi": false
+    },
+    "Zf_-4NtjoHM": {
+      "id": "Zf_-4NtjoHM",
+      "index": 797,
+      "title": "Video Zf_-4NtjoHM",
+      "channel": "",
+      "duration": 0,
+      "youtube_url": "https://www.youtube.com/watch?v=Zf_-4NtjoHM",
+      "status": "unwatched",
+      "added_at": "2026-12-22 01:55:07",
+      "subtitles": [],
+      "has_vi": false
+    },
+    "W29RsAL9eCo": {
+      "id": "W29RsAL9eCo",
+      "index": 798,
+      "title": "Video W29RsAL9eCo",
+      "channel": "",
+      "duration": 0,
+      "youtube_url": "https://www.youtube.com/watch?v=W29RsAL9eCo",
+      "status": "unwatched",
+      "added_at": "2026-12-22 01:55:07",
+      "subtitles": [],
+      "has_vi": false
+    },
+    "fEbM04rFFkM": {
+      "id": "fEbM04rFFkM",
+      "index": 799,
+      "title": "Video fEbM04rFFkM",
+      "channel": "",
+      "duration": 0,
+      "youtube_url": "https://www.youtube.com/watch?v=fEbM04rFFkM",
+      "status": "unwatched",
+      "added_at": "2026-12-22 01:55:07",
+      "subtitles": [],
+      "has_vi": false
+    },
+    "bvHxFuXCOpU": {
+      "id": "bvHxFuXCOpU",
+      "index": 800,
+      "title": "Video bvHxFuXCOpU",
+      "channel": "",
+      "duration": 0,
+      "youtube_url": "https://www.youtube.com/watch?v=bvHxFuXCOpU",
+      "status": "unwatched",
+      "added_at": "2026-12-22 01:55:07",
+      "subtitles": [],
+      "has_vi": false
+    },
+    "WUA3yvdv1hk": {
+      "id": "WUA3yvdv1hk",
+      "index": 801,
+      "title": "Video WUA3yvdv1hk",
+      "channel": "",
+      "duration": 0,
+      "youtube_url": "https://www.youtube.com/watch?v=WUA3yvdv1hk",
+      "status": "unwatched",
+      "added_at": "2026-12-22 01:55:07",
       "subtitles": [],
       "has_vi": false
     }
